@@ -751,8 +751,9 @@ $('bugReportForm').addEventListener('submit',event=>{
   $('status').className='status';$('status').textContent=`Saved bug report for ${bugReportSourcePage}.`;
 });
 
-// Read-only Cardinal OTG export through a Scriptable URL and QR code.
+// Read-only Cardinal OTG export through a hosted URL and QR code.
 function utf8Base64Url(value){const bytes=new TextEncoder().encode(value);let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+const CARDINAL_OTG_URL='https://erdaquin.github.io/Cardinal/OTG/';
 function cardinalOtgPayload(transactionLimit){
   if(!state.month)throw new Error('Select a stored month before you create the QR code.');
   const record=readStore()[state.month];if(!record)throw new Error('The selected month is not available.');
@@ -762,7 +763,7 @@ function cardinalOtgPayload(transactionLimit){
   const recent=[...expenses].sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.storeIndex-a.storeIndex).slice(0,transactionLimit);
   return {v:1,m:state.month,s:[Math.round(spent*100),Math.round(income*100),expenses.length,categoryRows.length,Math.round(expected*100),Math.round(budgeted*100),Math.round((expected-spent)*100)],c:categoryRows.map(([name,amount])=>[name,Math.round(amount*100),categoryDefinition(name).color]),b:Object.entries(budgets).filter(([,value])=>Number(value)>0).map(([name,value])=>[name,Math.round(Number(value)*100),Math.round((categories.get(name)||0)*100)]),t:recent.map(row=>[String(row.date).replace(/-/g,''),row.description,categoryIndex.get(row.category)??-1,Math.round(row.amount*100)])};
 }
-function cardinalOtgLinkFor(payload){return 'scriptable:///run/Cardinal-OTG?data='+utf8Base64Url(JSON.stringify(payload));}
+function cardinalOtgLinkFor(payload){return `${CARDINAL_OTG_URL}?data=${utf8Base64Url(JSON.stringify(payload))}`;}
 function buildCardinalOtg(){
   const status=$('cardinalOtgStatus'),box=$('cardinalOtgQr'),max=Math.max(500,Math.min(2400,Number($('cardinalOtgMaxLength').value)||1400));
   if(typeof QRCode==='undefined'){status.className='manage-status error';status.textContent='The QR encoder did not load. Connect to the internet, reopen Cardinal, and try again.';return;}
@@ -771,7 +772,7 @@ function buildCardinalOtg(){
 $('cardinalOtgButton').addEventListener('click',()=>{$('cardinalOtgDialog').showModal();buildCardinalOtg();});
 $('cardinalOtgMaxLength').addEventListener('change',buildCardinalOtg);
 $('closeCardinalOtgDialog').addEventListener('click',()=>$('cardinalOtgDialog').close());
-$('copyCardinalOtgLink').addEventListener('click',async()=>{const link=$('cardinalOtgLink').value;if(!link)return;try{await navigator.clipboard.writeText(link);$('cardinalOtgStatus').textContent='Copied the Scriptable link.';}catch{$('cardinalOtgLink').select();document.execCommand('copy');$('cardinalOtgStatus').textContent='Copied the Scriptable link.';}});
+$('copyCardinalOtgLink').addEventListener('click',async()=>{const link=$('cardinalOtgLink').value;if(!link)return;try{await navigator.clipboard.writeText(link);$('cardinalOtgStatus').textContent='Copied the Cardinal OTG link.';}catch{$('cardinalOtgLink').select();document.execCommand('copy');$('cardinalOtgStatus').textContent='Copied the Cardinal OTG link.';}});
 
 // Page navigation and page-specific rendering
 function showPage(name){

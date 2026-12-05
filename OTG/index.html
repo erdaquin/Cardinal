@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Cardinal OTG</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <h1>Cardinal OTG</h1>
+    <p id="scannedAt"></p>
+  </header>
+  <main class="wrap">
+    <p class="error hidden" id="errorMessage" role="alert"></p>
+    <section class="cards" aria-label="Monthly summary">
+      <div class="card"><span>Expenses</span><b id="spent"></b></div>
+      <div class="card"><span>Income</span><b id="income"></b></div>
+      <div class="card"><span>Transactions</span><b id="count"></b></div>
+      <div class="card"><span>Categories</span><b id="categoryCount"></b></div>
+      <div class="card"><span>Expected income</span><b id="expected"></b></div>
+      <div class="card"><span>Remaining</span><b id="remaining"></b></div>
+      <div class="card"><span>Income budgeted</span><b id="budgeted"></b></div>
+      <div class="card"><span>Included recent rows</span><b id="transactionCount"></b></div>
+    </section>
+    <section class="panel">
+      <h2>Expense categories</h2>
+      <div class="pie-grid">
+        <div class="pie" id="expensePie" role="img" aria-label="Expense categories chart">
+          <span class="pie-total" id="pieTotal"></span>
+        </div>
+        <div class="legend" id="categoryLegend"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Category budgets</h2>
+      <div id="budgetList"></div>
+    </section>
+    <section class="panel">
+      <h2>Most recent transactions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th></tr></thead>
+          <tbody id="transactions"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
