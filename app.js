@@ -754,6 +754,17 @@ $('bugReportForm').addEventListener('submit',event=>{
 // Read-only Cardinal OTG export through a hosted URL and QR code.
 function utf8Base64Url(value){const bytes=new TextEncoder().encode(value);let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 const CARDINAL_OTG_URL='https://erdaquin.github.io/Cardinal/OTG/';
+const isMobileDevice=navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent));
+if(isMobileDevice){
+  const redirectBanner=$('mobileRedirect'),redirectMessage=$('mobileRedirectMessage'),cancelButton=$('cancelMobileRedirect');
+  redirectBanner.classList.remove('hidden');
+  const redirectTimer=setTimeout(()=>window.location.assign(CARDINAL_OTG_URL),1000);
+  cancelButton.addEventListener('click',()=>{
+    clearTimeout(redirectTimer);
+    redirectMessage.textContent='Redirect cancelled.';
+    cancelButton.remove();
+  });
+}
 function cardinalOtgPayload(transactionLimit){
   if(!state.month)throw new Error('Select a stored month before you create the QR code.');
   const record=readStore()[state.month];if(!record)throw new Error('The selected month is not available.');

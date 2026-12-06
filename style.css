@@ -37,6 +37,8 @@
     box-shadow: 0 2px 0 #fff inset, 0 3px 8px rgba(20,65,77,.22);
   }
   header h1 { margin: 0; color: #ffffff; font-size: clamp(1.35rem, 2.4vw, 1.9rem); letter-spacing: -.02em; text-shadow: 0 1px 1px rgba(0,70,90,.55); }
+  .mobile-redirect { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #087f9e; background: #d9f7fd; color: #083845; font-size: 14px; font-weight: 700; }
+  .mobile-redirect button { min-height: 30px; padding: 5px 10px; }
   main { width: min(1440px, calc(100% - 24px)); margin: 12px auto; flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .panel {
     background: var(--panel);
@@ -889,6 +891,7 @@
   .settings-grid input{min-height:29px;padding:5px 7px;border:1px solid #858585;background:#fff;font:11px Tahoma,Arial,sans-serif}
   .expected-income-note{margin-top:6px}
   @media(max-width:620px){.header-actions{align-items:stretch;flex-direction:column}.header-actions>*{width:100%}.range-buttons button{flex:1}.daily-expense-panel{height:340px}}
+  @media(max-width:560px){.mobile-redirect{flex-direction:column;gap:6px;text-align:center}.mobile-redirect button{width:100%}}
 
   /* Manual transaction entry */
   .manual-transaction-card{grid-column:1/-1}.manual-transaction-form{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr)) auto;gap:8px;align-items:end}.manual-transaction-form label{display:grid;gap:4px;font-weight:bold}.manual-transaction-form input,.manual-transaction-form select{width:100%;min-height:29px;padding:5px 7px;border:1px solid #858585;border-radius:0;background:#fff;color:#000;font:11px Tahoma,Arial,sans-serif}.manual-transaction-form button{min-height:29px;white-space:nowrap}@media(max-width:1180px){.manual-transaction-form{grid-template-columns:repeat(3,minmax(150px,1fr))}}@media(max-width:700px){.manual-transaction-form{grid-template-columns:1fr}.manual-transaction-form button{width:100%}}
