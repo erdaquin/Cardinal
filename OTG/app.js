@@ -134,15 +134,44 @@ function render(payload, scannedAt) {
   }
 }
 
+const SAVED_SCAN_KEY = 'cardinalOtg.savedScan.v1';
+
+function isSupportedPayload(payload) {
+  const rowsHaveLength = (rows, length) => rows === undefined
+    || (Array.isArray(rows) && rows.every(row => Array.isArray(row) && row.length >= length));
+  return payload?.v === 1
+    && Array.isArray(payload.s)
+    && payload.s.length >= 7
+    && rowsHaveLength(payload.c, 3)
+    && rowsHaveLength(payload.b, 3)
+    && rowsHaveLength(payload.t, 4);
+}
+
 try {
   const params = new URLSearchParams(window.location.search);
   const encoded = params.get('data');
-  if (!encoded) throw new Error('No Cardinal OTG scan data was provided.');
-  const payload = JSON.parse(decodeBase64Url(encoded));
-  if (payload.v !== 1 || !Array.isArray(payload.s)) {
-    throw new Error('This Cardinal OTG payload is not supported.');
+  let payload;
+  let scannedAt;
+  if (encoded) {
+    payload = JSON.parse(decodeBase64Url(encoded));
+    if (!isSupportedPayload(payload)) {
+      throw new Error('This Cardinal OTG payload is not supported.');
+    }
+    scannedAt = params.get('scannedAt') || new Date().toISOString();
+    localStorage.setItem(SAVED_SCAN_KEY, JSON.stringify({payload, scannedAt}));
+  } else {
+    const savedScan = localStorage.getItem(SAVED_SCAN_KEY);
+    if (!savedScan) {
+      throw new Error('No saved Cardinal OTG overview is available. Scan a Cardinal QR code to save one on this device.');
+    }
+    const saved = JSON.parse(savedScan);
+    if (!saved || !isSupportedPayload(saved.payload) || typeof saved.scannedAt !== 'string') {
+      throw new Error('Saved Cardinal OTG data is invalid. Scan a new Cardinal QR code to replace it.');
+    }
+    payload = saved.payload;
+    scannedAt = saved.scannedAt;
   }
-  render(payload, params.get('scannedAt') || new Date().toISOString());
+  render(payload, scannedAt);
 } catch (error) {
   const message = document.getElementById('errorMessage');
   message.textContent = error.message || 'The Cardinal OTG data could not be displayed.';
